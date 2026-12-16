@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas: homework</title>
+<style>
+  :root{--ink:#1c2420;--soft:#5f6b65;--line:#dfe5e1;--accent:#1f5a3f;--ok:#1f7a45;--okbg:#e8f5ed;--no:#b3202c;--nobg:#fbeaec}
+  *{box-sizing:border-box}
+  body{margin:0;background:#f6f7f6;color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{max-width:780px;margin:0 auto;padding:32px 18px 64px}
+  h1{font-size:28px;margin:0 0 24px}
+  section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:24px}
+  h2{font-size:19px;margin:0 0 6px}
+  .task{color:var(--soft);margin:0 0 16px}
+  ol{padding-left:1.5em;margin:0}
+  li{margin-bottom:12px}
+  .bank{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border:1.5px dashed var(--line);border-radius:10px;margin-bottom:16px}
+  .bank span{background:#eef2ef;border-radius:999px;padding:2px 12px}
+  .text{line-height:2.1}
+  input[type=text],select,textarea{font:inherit;color:inherit;border:1.5px solid #c9d1cc;border-radius:8px;padding:2px 8px;background:#fff}
+  input[type=text]{width:150px}
+  select{max-width:100%}
+  textarea{width:100%;min-height:170px;padding:10px;line-height:1.5}
+  .ok{border-color:var(--ok)!important;background:var(--okbg)!important}
+  .no{border-color:var(--no)!important;background:var(--nobg)!important}
+  button{font:inherit;cursor:pointer;border-radius:10px;border:0}
+  .check{margin-top:14px;background:#eef2ef;color:var(--accent);font-weight:600;padding:8px 18px}
+  .check:hover{background:#e1e9e4}
+  .prompt{background:#f3f6f4;border-left:4px solid var(--accent);padding:10px 14px;border-radius:6px;margin-bottom:12px}
+  .words{color:var(--soft);margin-bottom:12px}
+  .send label{display:block;font-weight:600;margin-bottom:6px}
+  .send input{width:100%;max-width:360px;padding:8px 12px}
+  #sendBtn{display:block;width:100%;margin-top:18px;padding:18px;font-size:20px;font-weight:700;background:var(--accent);color:#fff}
+  #sendBtn:disabled{background:#b9c4be;cursor:not-allowed}
+  #status{margin-top:16px;font-size:19px;font-weight:600;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<h1>Christmas: homework</h1>
+
+<section id="ex1">
+  <h2>1. Match the halves</h2>
+  <p class="task">Choose the best ending for each sentence.</p>
+  <ol id="ex1list"></ol>
+  <button class="check" data-ex="1">Check</button>
+</section>
+
+<section id="ex2">
+  <h2>2. Christmas in South Korea</h2>
+  <p class="task">Complete the text with words from the box. Use each word once. There is one extra word.</p>
+  <div class="bank" id="ex2bank"></div>
+  <p class="text" id="ex2text"></p>
+  <button class="check" data-ex="2">Check</button>
+</section>
+
+<section id="ex3">
+  <h2>3. Choose the correct option</h2>
+  <p class="task">Choose the correct word or phrase in each sentence.</p>
+  <ol id="ex3list"></ol>
+  <button class="check" data-ex="3">Check</button>
+</section>
+
+<section id="ex4">
+  <h2>4. Open the brackets</h2>
+  <p class="task">Put the words in brackets in the correct form. Sometimes you need to add a word.</p>
+  <ol id="ex4list"></ol>
+  <button class="check" data-ex="4">Check</button>
+</section>
+
+<section id="ex5">
+  <h2>5. Write a reply</h2>
+  <p class="task">A colleague from another country sent you this message. Write a reply (70–100 words). Use at least five words or phrases from the list.</p>
+  <div class="prompt">Hi! Before we all go on holiday, I just wanted to ask: any plans for Christmas? How do people celebrate where you live?</div>
+  <p class="words">Christmas Eve · decorate · wrap presents · exchange gifts · festive · get together · treat yourself to · look forward to · it's a tradition to</p>
+  <textarea id="ex5text" placeholder="Hi! Thanks for asking..."></textarea>
+</section>
+
+<section class="send">
+  <label for="studentName">Твоє ім'я</label>
+  <input type="text" id="studentName" autocomplete="name">
+  <button id="sendBtn" disabled>Надіслати викладачеві</button>
+  <div id="status"></div>
+</section>
+</main>
+
+<script>
+const norm = s => s.toLowerCase().replace(/[’‘`]/g,"'").replace(/\s+/g," ").trim().replace(/[.!]$/,"");
+
+/* ---------- Exercise 1 ---------- */
+const ex1 = [
+  ["We always decorate", "the tree with lights and small toys."],
+  ["I'm going to wrap", "the presents in red paper tonight."],
+  ["Every December, my colleagues and I exchange", "small gifts at the office party."],
+  ["After a hard week, I like to treat myself", "to a good book and a hot chocolate."],
+  ["With all the lights and music, the city centre looks", "really festive."],
+  ["Old school friends usually get", "together in a café before the holidays."],
+  ["I'm really looking forward", "to the long weekend."],
+  ["In our office, it's a tradition", "to play Secret Santa."]
+];
+const ex1order = [5,2,7,0,4,6,1,3];
+const ex1opts = ex1order.map(i => ex1[i][1]);
+document.getElementById("ex1list").innerHTML = ex1.map((it,i) =>
+  `<li>${it[0]} <select data-i="${i}"><option value="">choose…</option>${ex1opts.map(o=>`<option>${o}</option>`).join("")}</select></li>`).join("");
+
+/* ---------- Exercise 2 ---------- */
+const ex2bank = ["curious","wrap","festive","get together","tradition","awkward","exchange","Christmas Eve","treat","decorated"];
+const ex2parts = [
+  "If you watch Korean dramas, you have probably seen a Christmas episode. In South Korea, Christmas is a public holiday, but, like in Japan, it is more of a romantic day than a family one. On ",
+  ", couples walk around Seoul, and the streets are ",
+  " with thousands of lights. Big families usually ",
+  " at Lunar New Year, not in December. Friends and couples often ",
+  " gifts, and many shops offer to ",
+  " them for free. It's a ",
+  " to buy a Christmas cake from a bakery, so the queues on December 24th are very long. Many people also ",
+  " themselves to a nice dinner in a restaurant. Single people sometimes say that it feels a bit ",
+  " to be alone when everyone around is in a ",
+  " mood."
+];
+const ex2keys = [["christmas eve"],["decorated"],["get together"],["exchange"],["wrap"],["tradition"],["treat"],["awkward"],["festive"]];
+document.getElementById("ex2bank").innerHTML = ex2bank.map(w=>`<span>${w}</span>`).join("");
+document.getElementById("ex2text").innerHTML = ex2parts.map((p,i) =>
+  p + (i < ex2keys.length ? `(${i+1}) <input type="text" data-i="${i}" autocomplete="off" spellcheck="false">` : "")).join("");
+
+/* ---------- Exercise 3 ---------- */
+const ex3 = [
+  ["I got a lovely scarf", ["for","from"], 1, "my sister."],
+  ["This present is", ["for","from"], 0, "you. Merry Christmas!"],
+  ["Can you", ["give","take"], 0, "me the tape? I need to wrap this box."],
+  ["I", ["got","took"], 0, "so many messages on Christmas morning."],
+  ["Don't forget to", ["give","take"], 1, "a photo of the tree!"],
+  ["I want to buy", ["a few","a little"], 0, "small gifts for my team."],
+  ["We still have", ["a few","a little"], 1, "time before the party, so let's wrap the presents."],
+  ["", ["There is","There are"], 0, "a big Christmas tree in the main square."],
+  ["", ["There is","There are"], 1, "lots of lights in the streets this week."],
+  ["", ["Last year","In last year"], 0, "we celebrated at a friend's flat."],
+  ["I need to buy", ["a box of chocolates","a box chocolates"], 0, "for my manager."]
+];
+document.getElementById("ex3list").innerHTML = ex3.map((it,i) =>
+  `<li>${it[0]} <select data-i="${i}"><option value="">choose…</option>${it[1].map(o=>`<option>${o}</option>`).join("")}</select> ${it[3]}</li>`).join("");
+
+/* ---------- Exercise 4 ---------- */
+const ex4 = [
+  ["I'm really looking forward to", "see", "the new episode of my favourite drama.", ["seeing"]],
+  ["In many countries, it's a tradition", "eat", "something special on Christmas Eve.", ["to eat"]],
+  ["My manager always", "wrap", "small gifts for the whole team.", ["wraps"]],
+  ["She", "not / like", "big parties. She prefers small get-togethers.", ["doesn't like","does not like"]],
+  ["We decided", "decorate", "the office on Friday.", ["to decorate"]],
+  ["I enjoy", "watch", "Christmas films with a cup of tea.", ["watching"]],
+  ["The streets", "be", "so festive this week!", ["are","'re"]],
+  ["He usually", "treat", "himself to something sweet after work.", ["treats"]],
+  ["Don't forget", "buy", "a gift for Secret Santa.", ["to buy"]],
+  ["Would you like", "get together", "after the holidays?", ["to get together"]]
+];
+document.getElementById("ex4list").innerHTML = ex4.map((it,i) =>
+  `<li>${it[0]} <input type="text" data-i="${i}" autocomplete="off" spellcheck="false"> (${it[1]}) ${it[2]}</li>`).join("");
+
+/* ---------- Checking (no answers shown) ---------- */
+function mark(el, good){ el.classList.remove("ok","no"); el.classList.add(good ? "ok" : "no"); }
+function check(n){
+  if(n===1) document.querySelectorAll("#ex1list select").forEach(s => mark(s, s.value === ex1[+s.dataset.i][1]));
+  if(n===2) document.querySelectorAll("#ex2text input").forEach(s => mark(s, ex2keys[+s.dataset.i].includes(norm(s.value))));
+  if(n===3) document.querySelectorAll("#ex3list select").forEach(s => mark(s, s.selectedIndex-1 === ex3[+s.dataset.i][2]));
+  if(n===4) document.querySelectorAll("#ex4list input").forEach(s => mark(s, ex4[+s.dataset.i][3].includes(norm(s.value))));
+}
+document.querySelectorAll(".check").forEach(b => b.addEventListener("click", () => check(+b.dataset.ex)));
+document.querySelectorAll("select, input[data-i]").forEach(el =>
+  el.addEventListener(el.tagName==="SELECT" ? "change" : "input", () => el.classList.remove("ok","no")));
+
+/* ---------- Sending ---------- */
+const TG_URL = "https://api.telegram.org/bot9175567827:AAFhCCXq1OYnAJsgwSdDSVTBG-o5NfIBGj8/sendMessage";
+const CHAT_ID = "711632595";
+const nameEl = document.getElementById("studentName");
+const sendBtn = document.getElementById("sendBtn");
+const statusEl = document.getElementById("status");
+nameEl.addEventListener("input", () => { sendBtn.disabled = nameEl.value.trim() === ""; });
+
+const val = el => (el.value || "").trim() || "—";
+function buildMessage(){
+  const L = [];
+  L.push("Christmas: homework");
+  L.push("Name: " + nameEl.value.trim());
+  L.push("Date: " + new Date().toLocaleString("uk-UA"));
+  L.push("");
+  L.push("1. Match the halves");
+  document.querySelectorAll("#ex1list select").forEach((s,i) => L.push(`${i+1}. ${ex1[i][0]} … ${val(s)}`));
+  L.push("");
+  L.push("2. Christmas in South Korea (gap-fill)");
+  const ex2in = document.querySelectorAll("#ex2text input");
+  L.push(ex2parts.map((p,i) => p + (i < ex2keys.length ? `(${i+1}) [${val(ex2in[i])}]` : "")).join(""));
+  L.push("");
+  L.push("3. Choose the correct option");
+  document.querySelectorAll("#ex3list select").forEach((s,i) => {
+    const it = ex3[i]; L.push(`${i+1}. ${(it[0]+" ["+val(s)+"] "+it[3]).trim()}`);
+  });
+  L.push("");
+  L.push("4. Open the brackets");
+  document.querySelectorAll("#ex4list input").forEach((s,i) => {
+    const it = ex4[i]; L.push(`${i+1}. ${it[0]} [${val(s)}] (${it[1]}) ${it[2]}`);
+  });
+  L.push("");
+  L.push("5. Write a reply");
+  L.push("Message: " + document.querySelector("#ex5 .prompt").textContent);
+  L.push("Answer:");
+  L.push(val(document.getElementById("ex5text")));
+  return L.join("\n");
+}
+function split(text, max){
+  const parts = []; let cur = "";
+  for (const line of text.split("\n")){
+    let l = line;
+    while (l.length > max){ if(cur){parts.push(cur);cur="";} parts.push(l.slice(0,max)); l = l.slice(max); }
+    if ((cur ? cur.length + 1 : 0) + l.length > max){ parts.push(cur); cur = l; }
+    else cur = cur ? cur + "\n" + l : l;
+  }
+  if (cur) parts.push(cur);
+  return parts;
+}
+sendBtn.addEventListener("click", async () => {
+  sendBtn.disabled = true; statusEl.textContent = "…";
+  try{
+    const parts = split(buildMessage(), 3480);
+    for (let i = 0; i < parts.length; i++){
+      const text = parts.length > 1 ? `(${i+1}/${parts.length})\n` + parts[i] : parts[i];
+      const r = await fetch(TG_URL, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({chat_id: CHAT_ID, text})});
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error("send failed");
+    }
+    sendBtn.replaceWith(Object.assign(document.createElement("div"), {id:"sent", textContent:"Надіслано ✅", style:"margin-top:18px;font-size:22px;font-weight:700;text-align:center;color:#1f7a45"}));
+    statusEl.textContent = "";
+  }catch(e){
+    statusEl.textContent = "Не вдалося надіслати, зроби скриншот і надішли викладачеві";
+    statusEl.style.color = "#b3202c";
+    sendBtn.disabled = nameEl.value.trim() === "";
+  }
+});
+</script>
+</body>
+</html>
